@@ -1,132 +1,343 @@
-# NeuraVault AI — Personal Second Brain & Knowledge Management SaaS
+# 🧠 NeuraVault AI
 
-NeuraVault AI is a production-ready, startup-quality SaaS application designed to help professionals, students, developers, and researchers store, organize, search, and interact with their personal knowledge vault using Google Gemini AI.
+### AI-Powered Second Brain & Personal Knowledge Management Platform
 
-The platform provides a unified dark-themed dashboard, Markdown-supported rich notes vault, PDF file ingestion with OCR text extraction, conversational memory assistant chat, smart lexical and semantic search, interactive force-directed knowledge graphs, quizzes, revision flashcards, and platform analytics.
+NeuraVault AI is a modern AI-powered knowledge management platform that helps users capture, organize, search, and interact with their personal knowledge.
 
----
+The platform combines intelligent note-taking, PDF analysis, semantic search, AI-powered conversations, flashcards, quizzes, knowledge graphs, and analytics into a unified workspace.
 
-## Technical Stack
-
-### Backend
-- **Framework**: Python FastAPI
-- **Database**: PostgreSQL (Production) / SQLite (Local fallback out-of-the-box)
-- **OR/M**: SQLAlchemy
-- **Security**: JWT Authentication & Password Hashing (Bcrypt)
-- **Vector Search**: Custom Local Cosine Similarity Engine (Numpy)
-- **AI Integrations**: Google Gemini API (`google-generativeai` SDK)
-- **PDF Extraction**: PyPDF Text OCR extraction
-
-### Frontend
-- **Framework**: React.js (Vite template)
-- **Styling**: Tailwind CSS & Glassmorphism design system
-- **Routing**: React Router v6
-- **Network Client**: Axios API wrappers
-- **Analytics Charts**: Recharts
-- **Interactive Visualizations**: Custom Physics SVG Force-Directed Graph
-- **Iconographies**: Lucide React Icons
+Designed for students, developers, researchers, and professionals, NeuraVault AI transforms scattered information into a searchable and intelligent knowledge ecosystem.
 
 ---
 
-## Folder Structure
+## ✨ Features
+
+### 📝 Smart Knowledge Vault
+
+* Create and organize notes
+* Rich text editing support
+* Categories and tags
+* Project-based organization
+* Auto-generated metadata
+
+### 📄 PDF Intelligence
+
+* Upload PDF documents
+* Automatic text extraction
+* AI-generated summaries
+* Key concept extraction
+* Smart keyword generation
+
+### 🔍 Semantic Search
+
+* Search notes and documents
+* AI-powered contextual retrieval
+* Tag-based filtering
+* Fast knowledge discovery
+
+### 💬 AI Knowledge Assistant
+
+Ask questions like:
+
+* "Summarize my React notes"
+* "Show my Machine Learning projects"
+* "What interview preparation notes do I have?"
+* "Find all notes related to FastAPI"
+
+The AI searches your knowledge base and provides contextual answers.
+
+### 🧠 Knowledge Graph Visualization
+
+* Interactive graph relationships
+* Linked notes and documents
+* Visual exploration of knowledge
+* Dynamic connections based on tags and topics
+
+### 🎓 AI Flashcards
+
+* Automatic flashcard generation
+* Revision-friendly learning
+* Interactive card system
+* Exam preparation support
+
+### 📝 AI Quiz Generator
+
+* Generate quizzes from notes
+* Multiple-choice questions
+* Instant grading
+* Explanations and feedback
+
+### 📊 Analytics Dashboard
+
+Track:
+
+* Total Notes
+* Total Documents
+* Total Projects
+* Knowledge Growth
+* Learning Trends
+* Most Studied Topics
+
+### 🔒 Secure Authentication
+
+* JWT Authentication
+* Password Hashing
+* Protected Routes
+* Secure User Sessions
+
+---
+
+## 🏗️ Architecture
 
 ```text
-NeuraVault AI/
-├── backend/
-│   ├── app/
-│   │   ├── routers/          # Modular API endpoints (auth, notes, chat, admin, etc.)
-│   │   ├── services/         # Integrations (Gemini API, local vector similarity, PyPDF)
-│   │   ├── config.py         # Pydantic environment configuration
-│   │   ├── database.py       # Session managers & SQLite/Postgres connection pooling
-│   │   ├── models.py         # SQLAlchemy schemas
-│   │   ├── schemas.py        # Pydantic input/output serializers
-│   │   ├── auth.py           # JWT helper utilities
-│   │   └── crud.py           # Database transaction logics
-│   ├── uploads/              # Local storage for physical PDF files
-│   ├── .env                  # Port variables, database urls & Gemini API key
-│   └── requirements.txt      # Python dependencies list
-└── frontend/
-    ├── src/
-    │   ├── components/       # Reusable components (Navbar, RichTextEditor, Graph Visualizer)
-    │   ├── context/          # Auth Context (sessions, tokens, registration)
-    │   ├── pages/            # View workspaces (Dashboard, Vault, Ingestion, AI Chat, etc.)
-    │   ├── utils/            # Axios API config
-    │   ├── App.jsx           # Routing & Auth gates
-    │   └── index.css         # Tailwind & glassmorphism theme globals
-    ├── postcss.config.js
-    ├── tailwind.config.js
-    ├── vite.config.js
-    └── index.html
+Frontend (React + Tailwind CSS)
+            ↓
+      FastAPI Backend
+            ↓
+    PostgreSQL Database
+            ↓
+      Gemini AI Engine
+            ↓
+      Semantic Search
 ```
 
 ---
 
-## Installation & Setup Guide
+## 🛠️ Technology Stack
 
-### 1. Prerequisites
-- **Python**: 3.12+
-- **Node.js**: v22+
-- **Google Gemini API Key**: Get a key from Google AI Studio.
+### Frontend
 
----
+* React.js
+* Vite
+* Tailwind CSS
+* React Router
+* Axios
+* Recharts
+* Lucide React
 
-### 2. Backend Setup
-1. Open a terminal and navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Create and activate a Python virtual environment:
-   ```bash
-   python -m venv venv
-   # On Windows:
-   .\venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
-3. Install package dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Configure your environment variables:
-   Open the `.env` file in the `backend/` directory and paste your **Google Gemini API Key**:
-   ```ini
-   GEMINI_API_KEY="AIzaSyYourGeminiAPIKeyHere"
-   ```
-5. Run the FastAPI server:
-   ```bash
-   python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-   ```
-   The backend API is now running at `http://127.0.0.1:8000`. You can inspect the interactive Swagger API docs at `http://127.0.0.1:8000/docs`.
+### Backend
 
----
+* FastAPI
+* Python
+* SQLAlchemy
+* Pydantic
+* JWT Authentication
+* Bcrypt
 
-### 3. Frontend Setup
-1. Open a new terminal and navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Install Node packages:
-   ```bash
-   npm install
-   ```
-3. Boot the Vite React server:
-   ```bash
-   npm run dev
-   ```
-   Open your browser and navigate to `http://localhost:5173`.
+### Database
+
+* PostgreSQL
+* SQLite (Development)
+
+### AI & Search
+
+* Google Gemini API
+* Vector Embeddings
+* Semantic Search
+* AI Summarization
+
+### File Processing
+
+* PyPDF
+* Document Parsing
+* Text Extraction
 
 ---
 
-## Core Features & AI Workflows
+## 📂 Project Structure
 
-### 🧠 1. Automatic Ingestion & Indexing
-When notes are saved or PDFs are uploaded, a background thread handles OCR extraction. It then asks Google Gemini to analyze the text and generate a brief summary, a detailed summary, key bullet points, important concepts, and auto-tags. Chunks of the text are then converted to vector embeddings using `text-embedding-004` and indexed in the local database.
+```text
+NeuraVault-AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── auth/
+│   │   ├── config/
+│   │   └── database/
+│   │
+│   ├── uploads/
+│   ├── requirements.txt
+│   └── .env
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── package.json
+│
+└── README.md
+```
 
-### 💬 2. Conversational memory Assistant
-Type queries like *"Summarize my React notes"* or *"What project ideas did I save last month?"*. NeuraVault AI performs semantic vector searches to fetch matching contexts, feeds them to Gemini, and delivers a conversational answer citing the exact note and document titles used.
+---
 
-### 🔗 3. Force-Directed SVG Knowledge Graph
-Visualize relationships between notes, PDFs, and projects. Tapping nodes highlights detail inspections, and connections are drawn dynamically where notes are linked to projects, or where they share overlapping auto-tags.
+## ⚙️ Installation
 
-### 📝 4. Interactive AI Quizzes & Flashcards
-Turn lecture sheets or code drafts into interactive multiple-choice tests or 3D flipping flashcards with one-click AI generation. Quizzes display grading reviews and explanations.
+### Backend Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/yourusername/NeuraVault-AI.git
+cd NeuraVault-AI/backend
+```
+
+Create virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate environment:
+
+Windows:
+
+```bash
+.\venv\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create `.env`
+
+```env
+DATABASE_URL=sqlite:///./neuravault.db
+JWT_SECRET=your_secret_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Run backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+API Documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+### Frontend Setup
+
+Navigate to frontend:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run application:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🎯 Use Cases
+
+### Students
+
+* Store study notes
+* Generate flashcards
+* Create quizzes
+* Organize learning material
+
+### Developers
+
+* Save code snippets
+* Store project documentation
+* Build a personal knowledge base
+
+### Researchers
+
+* Upload research papers
+* Generate summaries
+* Connect related topics
+* Discover insights
+
+### Professionals
+
+* Manage meeting notes
+* Organize documents
+* Retrieve information instantly
+
+---
+
+## 📈 Highlights
+
+* Full Stack SaaS Application
+* JWT Authentication
+* AI-Powered Search
+* Semantic Retrieval
+* PDF Intelligence
+* Knowledge Graph Visualization
+* AI Chat Assistant
+* Flashcard Generator
+* Quiz Generator
+* Analytics Dashboard
+* Responsive Design
+* Production-Ready Architecture
+
+---
+
+## 🔮 Future Enhancements
+
+* Voice-Based AI Assistant
+* Mobile Application
+* Multi-User Collaboration
+* Cloud File Storage
+* Team Workspaces
+* AI Writing Assistant
+* Calendar Integration
+* Email Integration
+* Advanced RAG Pipelines
+* Real-Time Collaboration
+
+---
+
+## 👩‍💻 Author
+
+**Sneha Jadhav**
+
+Built with React, FastAPI, PostgreSQL, and Gemini AI.
