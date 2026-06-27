@@ -1,0 +1,38 @@
+# Version Control Ignore File
+
+# Node.js
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Databases & local configs
+*.db
+backend/neuravault.db
+.env
+.env.local
+
+# Uploads directory contents (maintain structure only)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE configs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
